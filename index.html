@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Amelia Dwi Wulandari</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <div class="content-box">
+    <!-- ===== NAVBAR ===== -->
+    <nav>
+      <a href="#" class="active" data-target="home">HOME</a>
+      <a href="#" data-target="about">ABOUT</a>
+      <a href="#" data-target="skill">SKILL</a>
+      <a href="#" data-target="contact">CONTACT</a>
+    </nav>
+
+    <!-- ===== HOME ===== -->
+    <section id="home" class="active">
+      <div class="text">
+        <h2><i>HELLO,</i><br><i>I AM AMELIA DWI WULANDARI</i></h2>
+        <a href="https://drive.google.com/uc?export=download&id=1dF86Kl4aDVEcx0fDXyp97CoITbqj4lEH" download class="cv-button">UNDUH MY CV</a>
+      </div>
+      <div class="photo"><img src="foto/am.jpg" alt="Amelia Dwi Wulandari"></div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about">
+      <div class="text">
+        <div class="about-title">ABOUT ME</div>
+        <p class="about-text">
+          Nama saya <b>Amelia Dwi Wulandari</b>, siswi Teknik Komputer dan Jaringan di 
+          <b>SMKN 1 Nglegok</b>. Bagi saya, teknologi bukan hanya sekadar ilmu, tetapi juga jalan untuk berkarya, berbagi manfaat, 
+          dan membuka peluang masa depan yang lebih baik.  
+          <br><br>
+          Dengan semangat belajar tinggi, saya menguasai dasar konfigurasi jaringan, instalasi sistem operasi, 
+          serta pemrograman sederhana.
+        </p>
+      </div>
+      <div class="photo"><img src="foto/am.jpg" alt="Amelia Dwi Wulandari"></div>
+    </section>
+
+    <!-- ===== SKILL ===== -->
+    <section id="skill">
+      <div class="skill-title">MY SKILL</div>
+      <a href="#" class="certificate-button" id="open-certificate">MY CERTIFICATE</a>
+      <ul class="skill-list">
+        <li>Konfigurasi jaringan LAN menggunakan Cisco Packet Tracer</li>
+        <li>Instalasi sistem operasi Debian</li>
+        <li>Membangun simulasi topologi jaringan menggunakan PNETLab</li>
+        <li>Membuat program Python sederhana</li>
+      </ul>
+    </section>
+
+    <!-- ===== CERTIFICATE ===== -->
+    <section id="certificate">
+      <div class="certificate-title">CERTIFICATE</div>
+      <div class="category-buttons">
+        <a href="#" class="active" data-cert="aguna">AGUNA COURSE</a>
+        <a href="#" data-cert="ccna">CCNA</a>
+        <a href="#" data-cert="idn">ID-NETWORKS</a>
+      </div>
+
+      <div class="certificate-grid active" id="aguna">
+        <img src="foto/cer1.PNG">
+        <img src="foto/cer2.PNG">
+        <img src="foto/cer3.PNG">
+        <img src="foto/cer4.PNG">
+        <img src="foto/cer5.PNG">
+      </div>
+
+      <img src="foto/cer6.PNG" id="ccnaCertificate" class="single-certificate">
+      <div class="certificate-grid" id="idn">
+        <img src="foto/cer7.PNG">
+      </div>
+
+      <a href="#" class="back-button" id="back-skill">KEMBALI</a>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact">
+      <div class="contact-title">MY CONTACT</div>
+      <div class="contact-container">
+        <div class="contact-card">
+          <a href="https://www.instagram.com/ameli_9228" target="_blank"><img src="foto/ig.jfif" alt="Instagram"></a>
+        </div>
+        <div class="contact-card">
+          <a href="https://wa.me/628585630747" target="_blank"><img src="foto/wa.png" alt="WhatsApp"></a>
+        </div>
+        <div class="contact-card">
+          <a href="https://mail.google.com/mail/u/0/#inbox?compose=new" target="_blank"><img src="foto/email.png" alt="Gmail"></a>
+        </div>
+        <div class="contact-card">
+          <a href="https://www.google.com/maps?q=Jln+Permadi,+Desa+Sukosewu,+Dsn+Sukosewu+RT03/RW03" target="_blank"><img src="foto/maps.jfif" alt="Maps"></a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Times New Roman', serif; }
+body { background-color: #052b4f; color: white; overflow-x: hidden; display: flex; justify-content: center; }
+
+.content-box {
+  width: 85%;
+  max-width: 1100px;
+  min-height: 85vh;
+  margin: 60px 0;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 0 25px rgba(0, 191, 255, 0.3a);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+  position: absolute;
+  top: 20px; left: 40px;
+  display: flex; gap: 25px;
+  background-color: #fff;
+  padding: 10px 25px;
+  border-radius: 30px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+  z-index: 100;
+  animation: fadeDown 1.5s ease;
+}
+nav a {
+  text-decoration: none;
+  color: #000;
+  font-size: 14px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+nav a:hover, nav a.active {
+  color: #00bfff;
+  text-shadow: 0 0 6px #00bfff;
+}
+
+/* ===== SECTION BASE ===== */
+section {
+  display: none;
+  min-height: 70vh;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 5%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  animation: sectionFade 1s ease forwards;
+}
+section.active {
+  display: flex;
+  opacity: 1;
+}
+@keyframes sectionFade {
+  from { opacity: 0; transform: scale(0.98) translateY(15px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ===== HOME ===== */
+#home { justify-content: space-between; gap: 40px; }
+.text { flex: 1; position: relative; }
+.text h2 { font-size: 32px; font-style: italic; line-height: 1.4; }
+.cv-button {
+  margin-top: 30px;
+  display: inline-block;
+  background-color: #fff;
+  color: #00bfff;
+  padding: 10px 25px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.4s ease;
+}
+.cv-button:hover {
+  background-color: #00bfff;
+  color: white;
+  box-shadow: 0 0 15px #00bfff;
+  transform: scale(1.05);
+}
+.photo { flex: 1; display: flex; justify-content: center; align-items: center; }
+.photo img {
+  width: 280px; height: 280px; object-fit: cover; border-radius: 50%;
+  box-shadow: 0 0 25px rgba(255,255,255,0.3);
+  animation: float 4s ease-in-out infinite, glow 3s ease-in-out infinite alternate;
+}
+
+/* ===== ABOUT ===== */
+#about { justify-content: space-between; gap: 40px; }
+.about-text { flex: 1; max-width: 600px; text-align: justify; line-height: 1.8; font-size: 16px; }
+.about-title, .skill-title, .contact-title, .certificate-title {
+  display: inline-block; background-color: white; color: #00bfff;
+  padding: 8px 20px; border-radius: 20px; font-weight: bold; margin-bottom: 20px;
+}
+
+/* ===== SKILL ===== */
+#skill {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-left: 8%;
+  position: relative;
+}
+.skill-list {
+  margin-top: 20px;
+  line-height: 2;
+  font-style: italic;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+/* Tombol MY CERTIFICATE di kanan atas */
+.certificate-button {
+  position: absolute;
+  top: 25px;
+  right: 50px;
+  background-color: white;
+  color: #00bfff;
+  padding: 8px 22px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+.certificate-button:hover {
+  background-color: #00bfff;
+  color: white;
+  box-shadow: 0 0 15px #00bfff;
+  transform: scale(1.05);
+}
+
+/* ===== CERTIFICATE ===== */
+#certificate {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 80px;
+}
+.category-buttons {
+  display: flex;
+  gap: 20px;
+  margin: 20px 0 40px 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.category-buttons a {
+  text-decoration: none;
+  background-color: white;
+  color: #00bfff;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.category-buttons a.active, .category-buttons a:hover {
+  background-color: #00bfff;
+  color: white;
+}
+
+/* Ukuran gambar certificate dibuat seragam */
+.certificate-grid {
+  display: none;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 25px;
+  width: 80%;
+  justify-items: center;
+  animation: zoomIn 0.8s ease;
+}
+.certificate-grid.active { display: grid; }
+.certificate-grid img {
+  width: 230px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: 0.4s;
+  border: 3px solid transparent;
+  box-shadow: 0 0 0 rgba(0,191,255,0);
+}
+.certificate-grid img:hover {
+  transform: scale(1.05);
+  border-color: #00bfff;
+  box-shadow: 0 0 20px rgba(0,191,255,0.8);
+}
+.single-certificate {
+  width: 500px;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-top: 20px;
+  display: none;
+  border: 3px solid transparent;
+  transition: 0.4s;
+}
+.single-certificate.active { display: block; animation: zoomIn 0.8s ease; }
+.single-certificate:hover {
+  transform: scale(1.02);
+  border-color: #00bfff;
+  box-shadow: 0 0 25px rgba(0,191,255,0.8);
+}
+
+.back-button {
+  margin-top: 40px;
+  background-color: white;
+  color: #00bfff;
+  padding: 8px 20px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.back-button:hover {
+  background-color: #00bfff;
+  color: white;
+}
+
+/* ===== CONTACT ===== */
+#contact {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+.contact-container {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.contact-card {
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+.contact-card:hover { transform: scale(1.1); }
+.contact-card img {
+  width: 80px; height: 80px; border-radius: 15px;
+  margin-bottom: 10px; border: 3px solid transparent;
+  transition: 0.4s ease; animation: glow 2.5s infinite ease-in-out;
+}
+.contact-card img:hover {
+  border-color: #00bfff; box-shadow: 0 0 25px rgba(0,191,255,0.9);
+}
+.contact-card p { font-size: 15px; color: white; font-weight: bold; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeDown { from {opacity: 0; transform: translateY(-30px);} to {opacity: 1; transform: translateY(0);} }
+@keyframes zoomIn { from {opacity: 0; transform: scale(0.8);} to {opacity: 1; transform: scale(1);} }
+@keyframes float { 0%,100%{transform:translateY(0);}50%{transform:translateY(-15px);} }
+@keyframes glow { 0%{box-shadow:0 0 15px rgba(0,191,255,0.2);}50%{box-shadow:0 0 35px rgba(0,191,255,0.8);}100%{box-shadow:0 0 15px rgba(0,191,255,0.2);} }
